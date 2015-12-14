@@ -31,7 +31,6 @@ Each of these versions must have these packages installed already:
 Once that is done, make sure each of these are done:
 
 1. Release Notes.md update
-1. Update `readthedocs.org`
 1. Annoted tag for release:
     - `git tag --sign -a 2.3.0 -m "Release 2.3.0" --local-user AABBCCDD`
 1. Upload to PyPI:
@@ -39,7 +38,11 @@ Once that is done, make sure each of these are done:
     - `python2.7 setup.py bdist_egg upload -s -i AABBCCDD`
     - `python3.3 setup.py bdist_egg upload -s -i AABBCCDD`
     - `python3.4 setup.py bdist_egg upload -s -i AABBCCDD`
+    - `python3.5 setup.py bdist_egg upload -s -i AABBCCDD`
 1. Create a `2.3-stable` branch (no minor version)
+1. Update `readthedocs.org`
+    - Need to have a login and be an administrator
+    - Trigger a stable build
 1. Send out message to mailing list
 
 Once the files have been uploaded, do a sanity check on PyPI.  You should see something like this for each project:
