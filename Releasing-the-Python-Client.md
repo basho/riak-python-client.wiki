@@ -1,8 +1,6 @@
-Currently Python has its own version of `riak` client which lives out in PyPI:
-* [Python 2](https://pypi.python.org/pypi/riak)
-* [Python 3](https://pypi.python.org/pypi/python3_riak)
+Currently Python has its own version of `riak` client which lives out in [PyPI](https://pypi.python.org/pypi/riak).
 
-These releases are manually built on developer machines and automagically uploaded to PyPI.  There are two prerequisites for being able to release to PyPI.  First you need to have a [PGP Key](https://www.gnupg.org/documentation/howtos.html) and second, you need to be an administrator for those projects in PyPI.  To determine your PGP key you can look it up via
+These releases are manually built on developer machines and manually uploaded to PyPI.  There are two prerequisites for being able to release to PyPI.  First you need to have a [PGP Key](https://www.gnupg.org/documentation/howtos.html) and second, you need to be an administrator for those projects in PyPI.  To determine your PGP key you can look it up via
 ```shell
 gpg --list-keys /Users/user/.gnupg/pubring.gpg
 ```
