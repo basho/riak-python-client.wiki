@@ -4,7 +4,7 @@ Currently Python has its own version of `riak` client which lives out in PyPI:
 
 These releases are manually built on developer machines and automagically uploaded to PyPI.  There are two prerequisites for being able to release to PyPI.  First you need to have a [PGP Key](https://www.gnupg.org/documentation/howtos.html) and second, you need to be an administrator for those projects in PyPI.
 
-For all versions of Python, the environment variable `RELEASE_GPG_KEYNAME` needs to be set to the key currently registered with PyPI, e.g. `export RELEASE_GPG_KEYNAME=AABBCCDDEE`.  You will also need this `.pypirc` file in your home directory:
+For all versions of Python, the environment variable `RELEASE_GPG_KEYNAME` needs to be set to the key currently registered with PyPI, e.g. `export RELEASE_GPG_KEYNAME=AABBCCDD`.  You will also need this `.pypirc` file in your home directory:
 ```
 [server-login]
 username:javajolt
@@ -21,10 +21,23 @@ Each of these versions must have these packages installed already:
 * `six`
 * `protobuf` (Python 2)
 * `riak_pb` (Python 2)
+* `pyopenssl` (Python 2.7.8 and below)
 * `python3_protobuf` (Python 3)
-* `python3_protobuf` (Python 3)
+* `python3_riak_pb` (Python 3)
 
-For Python 2.x the release is done with the `make python_release` command and for Python 3.x use `make python3_release`.  It is best to have a squeaky clean clone before releasing because the setuptools build dependencies are brittle and things might not go as well as planned.
+Once that is done, make sure each of these are done:
+
+1. Release Notes.md update
+1. Update `readthedocs.org`
+1. Annoted tag for release:
+    - `git tag --sign -a 2.2.0 -m "Release 2.2.0" --local-user AABBCCDD`
+1. Upload to PyPI:
+    - `python2.7 setup.py sdist upload -s -i AABBCCDD`
+    - `python2.7 setup.py bdist_egg upload -s -i AABBCCDD`
+    - `python3.3 setup.py bdist_egg upload -s -i AABBCCDD`
+    - `python3.4 setup.py bdist_egg upload -s -i AABBCCDD`
+1. Create a 2.3-stable branch (no minor version)
+1. Send out message to mailing list
 
 Once the files have been uploaded, do a sanity check on PyPI.  You should see something like this for each project:
 
