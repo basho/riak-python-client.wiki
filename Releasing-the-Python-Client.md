@@ -30,23 +30,25 @@ Once that is done, make sure each of these are done:
 1. Release Notes.md update
 1. Update `readthedocs.org`
 1. Annoted tag for release:
-    - `git tag --sign -a 2.2.0 -m "Release 2.2.0" --local-user AABBCCDD`
+    - `git tag --sign -a 2.3.0 -m "Release 2.3.0" --local-user AABBCCDD`
 1. Upload to PyPI:
     - `python2.7 setup.py sdist upload -s -i AABBCCDD`
     - `python2.7 setup.py bdist_egg upload -s -i AABBCCDD`
     - `python3.3 setup.py bdist_egg upload -s -i AABBCCDD`
     - `python3.4 setup.py bdist_egg upload -s -i AABBCCDD`
-1. Create a 2.3-stable branch (no minor version)
+1. Create a `2.3-stable` branch (no minor version)
 1. Send out message to mailing list
 
 Once the files have been uploaded, do a sanity check on PyPI.  You should see something like this for each project:
 
-Remove?	| Type | Py Version | Comment | Download | Size | MD5 digest
---------|------|------------|---------|----------|------|-----|-------
- | Python Egg | 2.6 | riak_pb-2.0.0.16-py2.6.egg | sig | 36KB | 7e36c57c8e2db12cb73ff69e163693d5
- | Python Egg | 2.7 | riak_pb-2.0.0.16-py2.7.egg | sig | 36KB | 3cadb19640e5b78f735b8c847fe801f0
- | Source | source | riak_pb-2.0.0.16.tar.gz | sig | 16KB | b40403fe7e2179ad489733c109a2c03f
+File | Type | Py Version | Uploaded on | Size
+-----|------|------------|-------------|-----
+riak-2.2.0-py2.6.egg (md5, pgp)|Python Egg|2.6|2014-12-18|346KB
+riak-2.2.0-py2.7.egg (md5, pgp)|Python Egg|2.7|2014-12-18|343KB
+riak-2.2.0-py3.3.egg (md5, pgp)|Python Egg|3.3|2014-12-18|358KB
+riak-2.2.0-py3.4.egg (md5, pgp)|Python Egg|3.4|2014-12-18|353KB
+riak-2.2.0.tar.gz (md5, pgp)|Source | |2014-12-18|150KB
 
-Each project also includes two eggs and a source tar file shown above.  It's always good to test by pulling down a new version from PyPI just to be sure.
+Each project also includes four eggs and a source tar file shown above.  It's always good to test by pulling down a new version from PyPI just to be sure.
 
 **NOTE** : You can create a release in PyPI once and only once.  If you screw it up, you'll need to tag a new version and start over.  There is no overwriting of old versions.  You have been warned.
