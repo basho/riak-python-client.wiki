@@ -37,11 +37,12 @@ Once that is done, make sure each of these are done:
     - `python3.3 setup.py bdist_egg upload -s -i AABBCCDD`
     - `python3.4 setup.py bdist_egg upload -s -i AABBCCDD`
     - `python3.5 setup.py bdist_egg upload -s -i AABBCCDD`
-1. Create a `2.3-stable` branch (no minor version)
-1. Update [readthedocs.org](https://readthedocs.org/projects/riak-python-client/)
-    - Need to have a login and be an administrator
-    - Trigger a stable build
 1. Send out message to mailing list
+
+Other items:
+
+1. Create a `2.4-stable` branch (no minor version) using the latest `2.4` tag as the base if a patch must be made to the client while other, newer development has occurred.
+1. Ensure that [readthedocs.org](https://readthedocs.org/projects/riak-python-client/) has updated itself.
 
 Once the files have been uploaded, do a sanity check on PyPI.  You should see something like this for each project:
 
