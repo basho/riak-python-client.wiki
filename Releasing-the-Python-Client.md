@@ -26,21 +26,25 @@ Each of these versions must have these packages installed already:
 * `python3_protobuf` (Python 3)
 * `python3_riak_pb` (Python 3)
 
+You will need to have the `pandoc` command installed, as well as the `pypandoc` module in the global Python environment (or global `pyenv` environment if you're using that, which you should be!).
+
 Once that is done, make sure each of these are done:
 
-1. Release Notes.md update
+1. `RELNOTES.md` update
+
 1. Annoted tag for release:
     - `git tag --sign -a 2.3.0 -m "Release 2.3.0" --local-user AABBCCDD`
+
 1. Upload to PyPI:
-    - `python2.7 setup.py sdist upload -s -i AABBCCDD`
-    - `python2.7 setup.py bdist_egg upload -s -i AABBCCDD`
-    - `python3.3 setup.py bdist_egg upload -s -i AABBCCDD`
-    - `python3.4 setup.py bdist_egg upload -s -i AABBCCDD`
-    - `python3.5 setup.py bdist_egg upload -s -i AABBCCDD`
-1. Send out message to mailing list
+
+    ```
+    make RELEASE_GPG_KEYNAME=1234ABCD release
+    ```
 
 Other items:
 
+1. Update docs using Sphinx in the `gh-pages` branch.
+1. Send out message to mailing list.
 1. Create a `2.4-stable` branch (no minor version) using the latest `2.4` tag as the base if a patch must be made to the client while other, newer development has occurred.
 1. Ensure that [readthedocs.org](https://readthedocs.org/projects/riak-python-client/) has updated itself.
 
